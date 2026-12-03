@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our story — Corner Cup</title>
+<meta name="description" content="How a small corner cafe brought a little bit of the Italian bar to the neighbourhood.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,0..100;1,9..144,400..700,0..100&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .story-hero { position: relative; height: clamp(360px, 62vh, 640px); border-radius: calc(var(--radius) * 1.4); overflow: hidden; }
+  .story-hero img { width: 100%; height: 100%; object-fit: cover; }
+  .story-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(20,14,10,.55), transparent 55%); }
+  .story-hero figcaption { position: absolute; left: clamp(20px, 4vw, 48px); bottom: clamp(20px, 4vw, 40px); z-index: 1; color: var(--paper); font-family: var(--serif); font-style: italic; font-size: clamp(1.1rem, 2vw, 1.5rem); }
+
+  .story { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(28px, 6vw, 96px); }
+  .story-body p { font-size: 1.12rem; color: var(--roast); margin-bottom: 1.3rem; max-width: 56ch; }
+  .story-body p:first-child::first-letter { font-family: var(--serif); float: left; font-size: 4.6rem; line-height: .82; padding: .35rem .6rem 0 0; color: var(--rosso); font-weight: 600; }
+  @media (max-width: 860px) { .story { grid-template-columns: 1fr; } }
+
+  .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 28px); }
+  .value { background: var(--paper); border-radius: var(--radius); padding: clamp(26px, 3vw, 40px); border: 1px solid var(--line); transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+  .value:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -24px rgba(31,24,19,.35); }
+  .value .n { font-family: var(--serif); font-style: italic; font-size: 2.6rem; color: var(--rosso); line-height: 1; }
+  .value h3 { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; letter-spacing: -.02em; margin: 1.2rem 0 .5rem; }
+  .value p { color: var(--muted); }
+  @media (max-width: 860px) { .values { grid-template-columns: 1fr; } }
+
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(140px, 18vw, 240px); gap: clamp(10px, 1.6vw, 18px); }
+  .gallery .photo:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .gallery .photo:nth-child(4) { grid-column: span 2; }
+  @media (max-width: 640px) { .gallery { grid-template-columns: 1fr 1fr; } .gallery .photo:nth-child(4) { grid-column: span 2; } }
+
+  .people { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 6vw, 96px); align-items: center; }
+  .people .photo { aspect-ratio: 5 / 4; }
+  .people p { color: var(--roast); font-size: 1.08rem; margin-top: 1.2rem; max-width: 44ch; }
+  @media (max-width: 860px) { .people { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a href="index.html" class="logo" aria-label="Corner Cup home">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg></span>
+      Corner Cup
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html" aria-current="page">Our story</a></li>
+      <li><a href="visit.html">Visit</a></li>
+      <li><a href="visit.html#book" class="btn nav-cta">Book a table</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow reveal">Our story</span>
+      <h1 class="display reveal" data-delay="1">A small bar <em>on a quiet corner.</em></h1>
+      <p class="lead reveal" data-delay="2">We wanted the kind of cafe you find on every street in Italy — and couldn't find on ours.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <figure class="story-hero reveal">
+      <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=1800&q=80" alt="The inside of a warm, quiet cafe" fetchpriority="high">
+      <figcaption>Morning light, table four.</figcaption>
+    </figure>
+  </div>
+
+  <section class="section">
+    <div class="wrap story">
+      <div>
+        <span class="eyebrow reveal">How it started</span>
+        <h2 class="h2 reveal" data-delay="1" style="margin-top:1rem">One machine, <em>eighteen seats,</em> no hurry.</h2>
+      </div>
+      <div class="story-body reveal" data-delay="2">
+        <p>Corner Cup began with a simple idea: a coffee should be good, a pastry should be fresh, and nobody should feel rushed to give up their table.</p>
+        <p>We borrowed the best habits of the Italian neighbourhood bar — standing espresso at the counter, a short menu cooked with care, the same faces every morning — and set them down on our own little corner.</p>
+        <p>Five years on, the machine is the same, the seats are the same, and so, happily, are most of the regulars.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow reveal">What we care about</span>
+          <h2 class="h2 reveal" data-delay="1" style="margin-top:1rem">Three small <em>promises.</em></h2>
+        </div>
+      </div>
+      <div class="values">
+        <article class="value reveal"><span class="n">i.</span><h3>Fresh, always</h3><p>Beans roasted within the week. Pastries baked before the sun's up. Nothing sits around.</p></article>
+        <article class="value reveal" data-delay="1"><span class="n">ii.</span><h3>Keep it simple</h3><p>Fewer things, done properly. If it isn't good enough to be a favourite, it's not on the menu.</p></article>
+        <article class="value reveal" data-delay="2"><span class="n">iii.</span><h3>Stay a while</h3><p>No laptop curfews, no table timers. Order another coffee, or don't. The table is yours.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="gallery">
+        <div class="photo reveal"><img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1100&q=80" alt="Coffee cup and beans" loading="lazy"></div>
+        <div class="photo reveal" data-delay="1"><img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=600&q=80" alt="Roasted coffee beans" loading="lazy"></div>
+        <div class="photo reveal" data-delay="2"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80" alt="Coffee on a table" loading="lazy"></div>
+        <div class="photo reveal" data-delay="1"><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1100&q=80" alt="Cafe counter" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap people">
+      <div class="photo reveal"><img src="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?auto=format&fit=crop&w=1100&q=80" alt="A barista preparing a drink" loading="lazy"></div>
+      <div class="reveal" data-delay="1">
+        <span class="eyebrow">Behind the bar</span>
+        <h2 class="h2" style="margin-top:1rem">The people who <em>know your order.</em></h2>
+        <p>A small crew of baristas and bakers who'd rather learn your name than your loyalty number. Say ciao — they'll say it back.</p>
+        <a href="visit.html" class="btn" style="margin-top:2rem">Come say hello
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg></span>Corner Cup</a>
+        <p style="max-width:30ch">An Italian-inspired neighbourhood cafe. Fresh coffee, simple food and a quiet table.</p>
+      </div>
+      <div><h4>Visit</h4><ul><li>12 Vine Street</li><li>On the corner, obviously</li></ul></div>
+      <div><h4>Hours</h4><ul><li>Mon–Fri 7–4</li><li>Sat–Sun 8–3</li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="menu.html">Menu</a></li><li><a href="about.html">Our story</a></li><li><a href="visit.html">Visit &amp; book</a></li></ul></div>
+    </div>
+    <div class="footer-big">Ci vediamo.</div>
+    <div class="footer-bottom"><span>© <span data-year></span> Corner Cup. A fictional cafe.</span><span>Photography via Unsplash</span></div>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>

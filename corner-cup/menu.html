@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu — Corner Cup</title>
+<meta name="description" content="The Corner Cup menu: espresso, cold coffee, pastries, panini and dolci.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,0..100;1,9..144,400..700,0..100&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .menu-hero { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: end; }
+  .menu-hero .photo { aspect-ratio: 16 / 11; }
+  @media (max-width: 860px) { .menu-hero { grid-template-columns: 1fr; } }
+
+  .tabs-bar { position: sticky; top: 76px; z-index: 20; background: var(--cream); border-bottom: 1px solid var(--line); }
+  .tabs { display: flex; gap: .5rem; overflow-x: auto; padding: 1rem 0; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: none; padding: .6rem 1.15rem; border-radius: 999px; font-weight: 600; font-size: .92rem;
+    box-shadow: inset 0 0 0 1.5px var(--line); transition: background .25s, color .25s, box-shadow .25s;
+  }
+  .tab:hover { box-shadow: inset 0 0 0 1.5px var(--espresso); }
+  .tab[aria-selected="true"] { background: var(--espresso); color: var(--paper); box-shadow: none; }
+
+  .cat { display: grid; grid-template-columns: 380px 1fr; gap: clamp(28px, 5vw, 80px); padding: clamp(56px, 8vw, 96px) 0; border-bottom: 1px solid var(--line); scroll-margin-top: 150px; }
+  .cat:last-of-type { border-bottom: 0; }
+  .cat-head { position: sticky; top: 160px; align-self: start; }
+  .cat-head .num { font-family: var(--serif); font-style: italic; color: var(--rosso); font-size: 1.1rem; }
+  .cat-head h2 { margin: .3rem 0 .8rem; }
+  .cat-head p { color: var(--muted); max-width: 32ch; }
+  .cat-head .photo { aspect-ratio: 1; margin-top: 1.6rem; }
+  .cat-list .menu-item:first-child { padding-top: 0; }
+  .cat-list .menu-item h3 { font-size: 1.45rem; }
+  .cat.is-hidden { display: none; }
+  @media (max-width: 860px) {
+    .cat { grid-template-columns: 1fr; }
+    .cat-head { position: static; }
+    .cat-head .photo { aspect-ratio: 16 / 9; }
+  }
+
+  .legend { display: flex; gap: 1.4rem; flex-wrap: wrap; font-size: .88rem; color: var(--muted); margin-top: 1.4rem; }
+  .legend span { display: inline-flex; align-items: center; gap: .45rem; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a href="index.html" class="logo" aria-label="Corner Cup home">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg></span>
+      Corner Cup
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html" aria-current="page">Menu</a></li>
+      <li><a href="about.html">Our story</a></li>
+      <li><a href="visit.html">Visit</a></li>
+      <li><a href="visit.html#book" class="btn nav-cta">Book a table</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap menu-hero">
+      <div>
+        <span class="eyebrow reveal">Il menù</span>
+        <h1 class="display reveal" data-delay="1">Good things, <em>kept simple.</em></h1>
+        <p class="lead reveal" data-delay="2">Coffee from the bar, food from the little kitchen. Everything made here, most of it this morning.</p>
+        <div class="legend reveal" data-delay="3">
+          <span><span class="tag tag--green">V</span> Vegetarian</span>
+          <span><span class="tag">New</span> Just added</span>
+          <span>Oat &amp; almond milk — no charge</span>
+        </div>
+      </div>
+      <div class="photo reveal" data-delay="2">
+        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=80" alt="The cafe counter with coffee and pastries" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <div class="tabs-bar">
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label="Menu categories">
+        <button class="tab" role="tab" aria-selected="true" data-filter="all">Everything</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="caffe">Caffè</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="freddo">Cold</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="colazione">Breakfast</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="pranzo">Lunch</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="dolci">Dolci</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- CAFFE -->
+    <section class="cat" id="caffe" data-cat="caffe">
+      <div class="cat-head">
+        <span class="num">01</span>
+        <h2 class="h2">Caffè</h2>
+        <p>House blend from a small roaster down the road. Single origin rotates weekly — ask at the bar.</p>
+        <div class="photo"><img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=800&q=80" alt="Espresso being extracted" loading="lazy"></div>
+      </div>
+      <div class="cat-list">
+        <div class="menu-item"><h3>Espresso</h3><span class="price">3.2</span><p>A single shot. Cocoa, cherry, a clean finish.</p></div>
+        <div class="menu-item"><h3>Doppio</h3><span class="price">3.8</span><p>Two shots, same cup.</p></div>
+        <div class="menu-item"><h3>Macchiato</h3><span class="price">3.6</span><p>Espresso marked with a spoon of foam.</p></div>
+        <div class="menu-item"><h3>Cortado</h3><span class="price">4.2</span><p>Equal espresso and warm milk.</p></div>
+        <div class="menu-item"><h3>Cappuccino</h3><span class="price">4.6</span><p>One third espresso, one third milk, one third foam.</p></div>
+        <div class="menu-item"><h3>Flat white</h3><span class="price">4.8</span><p>Double ristretto under a thin layer of silk.</p></div>
+        <div class="menu-item"><h3>Caffè latte</h3><span class="price">4.8</span><p>Long, milky, gentle.</p></div>
+        <div class="menu-item"><h3>Mocha</h3><span class="price">5.4</span><p>Espresso, dark chocolate, steamed milk.</p></div>
+        <div class="menu-item"><h3>Filter of the week</h3><span class="price">5.0</span><p>Brewed by hand. Ask what's on.</p></div>
+      </div>
+    </section>
+
+    <!-- COLD -->
+    <section class="cat" id="freddo" data-cat="freddo">
+      <div class="cat-head">
+        <span class="num">02</span>
+        <h2 class="h2">Freddo</h2>
+        <p>For warm afternoons and people who refuse to slow down.</p>
+        <div class="photo"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80" alt="Iced coffee in a tall glass" loading="lazy"></div>
+      </div>
+      <div class="cat-list">
+        <div class="menu-item"><h3>Shakerato</h3><span class="price">5.5</span><p>Double espresso shaken hard over ice, served in a coupe.</p></div>
+        <div class="menu-item"><h3>Espresso tonic <span class="tag">New</span></h3><span class="price">6.0</span><p>Tonic, orange peel, espresso floated on top.</p></div>
+        <div class="menu-item"><h3>Iced latte</h3><span class="price">5.4</span><p>Espresso, cold milk, lots of ice.</p></div>
+        <div class="menu-item"><h3>Cold brew</h3><span class="price">5.2</span><p>Steeped 18 hours. Smooth and quietly strong.</p></div>
+        <div class="menu-item"><h3>Limonata</h3><span class="price">4.8</span><p>House-squeezed lemon, soda, a little mint.</p></div>
+        <div class="menu-item"><h3>Aranciata rossa</h3><span class="price">4.8</span><p>Blood orange soda, imported.</p></div>
+      </div>
+    </section>
+
+    <!-- BREAKFAST -->
+    <section class="cat" id="colazione" data-cat="colazione">
+      <div class="cat-head">
+        <span class="num">03</span>
+        <h2 class="h2">Colazione</h2>
+        <p>Served until 11:30. Pastries until they're gone — usually around ten.</p>
+        <div class="photo"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80" alt="Croissants on a tray" loading="lazy"></div>
+      </div>
+      <div class="cat-list">
+        <div class="menu-item"><h3>Cornetto <span class="tag tag--green">V</span></h3><span class="price">4.2</span><p>Plain, apricot jam, or pistachio cream (+1).</p></div>
+        <div class="menu-item"><h3>Maritozzo <span class="tag tag--green">V</span></h3><span class="price">6.0</span><p>Soft Roman bun split and filled with whipped cream.</p></div>
+        <div class="menu-item"><h3>Toast al burro <span class="tag tag--green">V</span></h3><span class="price">7.5</span><p>Sourdough, cultured butter, honey or jam.</p></div>
+        <div class="menu-item"><h3>Yoghurt &amp; granola <span class="tag tag--green">V</span></h3><span class="price">11.0</span><p>Thick yoghurt, toasted oats, seasonal fruit, hazelnut.</p></div>
+        <div class="menu-item"><h3>Uova al pomodoro</h3><span class="price">16.0</span><p>Two eggs baked in spiced tomato, basil, grilled bread.</p></div>
+        <div class="menu-item"><h3>Frittata of the day</h3><span class="price">14.5</span><p>Served with a little green salad.</p></div>
+      </div>
+    </section>
+
+    <!-- LUNCH -->
+    <section class="cat" id="pranzo" data-cat="pranzo">
+      <div class="cat-head">
+        <span class="num">04</span>
+        <h2 class="h2">Pranzo</h2>
+        <p>From 11:30. Panini pressed to order on our own focaccia.</p>
+        <div class="photo"><img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=80" alt="A pressed sandwich" loading="lazy"></div>
+      </div>
+      <div class="cat-list">
+        <div class="menu-item"><h3>Focaccia <span class="tag tag--green">V</span></h3><span class="price">6.5</span><p>Rosemary, flaky salt, a generous pour of good oil.</p></div>
+        <div class="menu-item"><h3>Panino prosciutto</h3><span class="price">13.5</span><p>Prosciutto crudo, stracciatella, rocket.</p></div>
+        <div class="menu-item"><h3>Panino mortadella</h3><span class="price">13.5</span><p>Mortadella, pistachio pesto, provolone.</p></div>
+        <div class="menu-item"><h3>Panino verdure <span class="tag tag--green">V</span></h3><span class="price">12.5</span><p>Grilled zucchini, roast pepper, basil, mozzarella.</p></div>
+        <div class="menu-item"><h3>Insalata di stagione <span class="tag tag--green">V</span></h3><span class="price">14.0</span><p>Whatever looked best at the market. Add burrata +6.</p></div>
+        <div class="menu-item"><h3>Zuppa del giorno</h3><span class="price">12.0</span><p>Soup of the day with bread. Ask at the counter.</p></div>
+      </div>
+    </section>
+
+    <!-- DOLCI -->
+    <section class="cat" id="dolci" data-cat="dolci">
+      <div class="cat-head">
+        <span class="num">05</span>
+        <h2 class="h2">Dolci</h2>
+        <p>Something sweet to go with the second coffee.</p>
+        <div class="photo"><img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80" alt="Tiramisu dusted with cocoa" loading="lazy"></div>
+      </div>
+      <div class="cat-list">
+        <div class="menu-item"><h3>Tiramisù</h3><span class="price">8.5</span><p>Savoiardi, mascarpone, espresso, cocoa. Made every morning.</p></div>
+        <div class="menu-item"><h3>Affogato</h3><span class="price">6.5</span><p>Fior di latte gelato drowned in hot espresso.</p></div>
+        <div class="menu-item"><h3>Torta della nonna <span class="tag tag--green">V</span></h3><span class="price">7.0</span><p>Lemon custard tart, pine nuts, icing sugar.</p></div>
+        <div class="menu-item"><h3>Cantucci <span class="tag tag--green">V</span></h3><span class="price">3.5</span><p>Three almond biscotti, perfect for dunking.</p></div>
+        <div class="menu-item"><h3>Olive oil cake <span class="tag">New</span></h3><span class="price">6.5</span><p>Orange zest, a little crunch on top.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <section style="margin-top:clamp(40px,6vw,80px)">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <div>
+          <h2 class="h2">Hungry yet? <em>Come sit down.</em></h2>
+          <p>Allergies or dietary needs? Tell us at the counter — we'll sort you out.</p>
+        </div>
+        <div class="actions"><a href="visit.html" class="btn btn--light">Plan your visit</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg></span>Corner Cup</a>
+        <p style="max-width:30ch">An Italian-inspired neighbourhood cafe. Fresh coffee, simple food and a quiet table.</p>
+      </div>
+      <div><h4>Visit</h4><ul><li>12 Vine Street</li><li>On the corner, obviously</li></ul></div>
+      <div><h4>Hours</h4><ul><li>Mon–Fri 7–4</li><li>Sat–Sun 8–3</li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="menu.html">Menu</a></li><li><a href="about.html">Our story</a></li><li><a href="visit.html">Visit &amp; book</a></li></ul></div>
+    </div>
+    <div class="footer-big">Ci vediamo.</div>
+    <div class="footer-bottom"><span>© <span data-year></span> Corner Cup. A fictional cafe.</span><span>Photography via Unsplash</span></div>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+<script>
+  // Category filter
+  const tabs = document.querySelectorAll('.tab');
+  const cats = document.querySelectorAll('.cat');
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    const f = tab.dataset.filter;
+    tabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+    cats.forEach(c => c.classList.toggle('is-hidden', f !== 'all' && c.dataset.cat !== f));
+    const bar = document.querySelector('.tabs-bar');
+    const y = bar.getBoundingClientRect().top + window.scrollY - 76;
+    if (window.scrollY > y) window.scrollTo({ top: y, behavior: 'smooth' });
+  }));
+</script>
+</body>
+</html>
